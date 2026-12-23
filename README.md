@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B DeepSeek-Distill + QLoRA + DPO (`LoRA Adapter · MoE`)
+# Qwen4-35B-A3B DeepSeek v4.1 Flash Distill + QLoRA + DPO (`LoRA Adapter · MoE`)
 
 **Proof of Concept (PoC) penyelarasan efisiensi & ketuntasan pada model besar `Qwen/Qwen4-35B-A3B` (~35B total parameter MoE, ~3B aktif/token)** menggunakan **Response-Based Knowledge Distillation (`1.408` baris emas dari `deepseek-v4.1-flash`) + QLoRA 4-bit (MoE-Safe) + DPO (*Direct Preference Optimization*)** di **Google Colab A100 40 GB** — menghasilkan adapter LoRA super ringan (**`4.1 MB`**) yang membuat jawaban selesai **`1.6×` lebih cepat** dan **`38.5%` lebih hemat token** tanpa menurunkan kecerdasan (**`10/10` tetap utuh**).
 
