@@ -7,7 +7,8 @@
 > - Adapter final murni menggunakan **DeepSeek-Distill (`1.408` baris) + QLoRA + DPO** (tahap NKC pada notebook sengaja dilewati demi efisiensi kuota A100, dan `100%` data guru berasal dari `deepseek-v4.1-flash`).
 > - Model `35B` membutuhkan **GPU ≥ 24 GB VRAM** (seperti Colab L4 / RTX 3090/4090 / A100) atau **RAM ≥ 32 GB** jika di-merge ke GGUF `Q4_K_M` — **tidak untuk laptop RAM 8 GB** (untuk laptop RAM 8 GB 100% CPU-only, lihat rilis `Qwen3.5-2B v3` atau `Qwen3.5-4B-Distill`).
 
-- **Adapter LoRA (Hugging Face):** [PeterPetir/Qwen4-35B-A3B-DeepSeek-Distill-DPO-LoRA](https://huggingface.co/PeterPetir/Qwen4-35B-A3B-DeepSeek-Distill-DPO-LoRA)
+- **Model GGUF Standalone (`Q4_K_M` · `33.59 GiB`, Hugging Face):** [PeterPetir/Qwen4-35B-A3B-DeepSeek-v4.1-Flash-DPO-Q4KM-GGUF](https://huggingface.co/PeterPetir/Qwen4-35B-A3B-DeepSeek-v4.1-Flash-DPO-Q4KM-GGUF)
+- **Adapter LoRA (`4.1 MB`, Hugging Face):** [PeterPetir/Qwen4-35B-A3B-DeepSeek-Distill-DPO-LoRA](https://huggingface.co/PeterPetir/Qwen4-35B-A3B-DeepSeek-Distill-DPO-LoRA)
 - **Rilis Ringan Laptop 8 GB (`Qwen3.5-2B v3 Q6_K`):** [peterpetir123/qwen3.5-2b-deepseek-distill-dpo-nkc](https://github.com/peterpetir123/qwen3.5-2b-deepseek-distill-dpo-nkc)
 - **Portfolio:** [peterpetir123.github.io](https://peterpetir123.github.io)
 
@@ -61,7 +62,22 @@ Diukur langsung di **Google Colab NVIDIA A100-SXM4-40GB (`Bfloat16`, `load_in_4b
 
 ---
 
-## 4. Cara Menguji Langsung (Colab L4 24 GB / A100)
+## 4. Cara Pakai (GGUF Standalone & LoRA Adapter)
+
+### Opsi A — GGUF Standalone (`Q4_K_M` · `33.59 GiB`, `llama-server` / Ollama)
+```bash
+wget -c https://huggingface.co/PeterPetir/Qwen4-35B-A3B-DeepSeek-v4.1-Flash-DPO-Q4KM-GGUF/resolve/main/Qwen4-35B-A3B-DeepSeek-v4.1-Flash-DPO-Q4_K_M.gguf
+
+# llama-server
+llama-server -m Qwen4-35B-A3B-DeepSeek-v4.1-Flash-DPO-Q4_K_M.gguf \
+  --alias Qwen4-35B-A3B-DPO --host 127.0.0.1 --port 8081 \
+  --ctx-size 8192 --jinja --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0
+
+# atau Ollama
+ollama create qwen4-35b-a3b-dpo -f Modelfile && ollama run qwen4-35b-a3b-dpo
+```
+
+### Opsi B — LoRA Adapter (`4.1 MB`, Colab L4 24 GB / A100)
 
 ```bash
 pip install -U "transformers>=5.26.0" "huggingface-hub>=1.32.0,<2.0" accelerate peft bitsandbytes xgrammar
